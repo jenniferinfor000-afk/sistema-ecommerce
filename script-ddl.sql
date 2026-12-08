@@ -145,3 +145,68 @@ CREATE TABLE PAGAMENTO (
 );
 
 -- Fim do DDL: 8 tabelas criadas.
+-- =========================================================
+-- ETAPA 1 - MANUTENCAO EVOLUTIVA DO BANCO DE DADOS
+-- =========================================================
+
+USE ecommerce_atividade;
+
+-- ALTERACAO 1 - Tabela CLIENTE
+-- Regra de negocio:
+-- A loja precisa identificar quais clientes possuem
+-- cadastros ativos para facilitar o controle operacional.
+-- DEFAULT TRUE permite manter os clientes antigos ativos.
+
+ALTER TABLE CLIENTE
+ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
+
+-- ALTERACAO 2 - Tabela PEDIDO
+-- Regra de negocio:
+-- A equipe precisa registrar observacoes sobre os pedidos,
+-- como solicitacoes especiais e informacoes de entrega.
+-- DEFAULT '' evita deixar os registros antigos sem valor.
+
+ALTER TABLE PEDIDO
+ADD COLUMN observacao VARCHAR(255) NOT NULL DEFAULT '';
+
+-- ALTERACAO 3 - Ampliacao do telefone do CLIENTE
+-- Regra de negocio:
+-- Permitir o armazenamento de numeros de telefone maiores,
+-- incluindo codigos de pais e novas necessidades de contato.
+
+ALTER TABLE CLIENTE
+MODIFY COLUMN telefone VARCHAR(30) NOT NULL;
+
+-- FIM DA ETAPA 1 - EVOLUCAO DA ESTRUTURA-- =========================================================
+-- ETAPA 1 - MANUTENCAO EVOLUTIVA DO BANCO DE DADOS
+-- =========================================================
+
+USE ecommerce_atividade;
+
+-- ALTERACAO 1 - Tabela CLIENTE
+-- Regra de negocio:
+-- A loja precisa identificar quais clientes possuem
+-- cadastros ativos para facilitar o controle operacional.
+-- DEFAULT TRUE permite manter os clientes antigos ativos.
+
+ALTER TABLE CLIENTE
+ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
+
+-- ALTERACAO 2 - Tabela PEDIDO
+-- Regra de negocio:
+-- A equipe precisa registrar observacoes sobre os pedidos,
+-- como solicitacoes especiais e informacoes de entrega.
+-- DEFAULT '' evita deixar os registros antigos sem valor.
+
+ALTER TABLE PEDIDO
+ADD COLUMN observacao VARCHAR(255) NOT NULL DEFAULT '';
+
+-- ALTERACAO 3 - Ampliacao do telefone do CLIENTE
+-- Regra de negocio:
+-- Permitir o armazenamento de numeros de telefone maiores,
+-- incluindo codigos de pais e novas necessidades de contato.
+
+ALTER TABLE CLIENTE
+MODIFY COLUMN telefone VARCHAR(30) NOT NULL;
+
+-- FIM DA ETAPA 1 - EVOLUCAO DA ESTRUTURA
