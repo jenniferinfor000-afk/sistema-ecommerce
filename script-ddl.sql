@@ -210,3 +210,46 @@ ALTER TABLE CLIENTE
 MODIFY COLUMN telefone VARCHAR(30) NOT NULL;
 
 -- FIM DA ETAPA 1 - EVOLUCAO DA ESTRUTURA
+-- =====================================================
+-- INVESTIGAÇÃO PARA SANEAMENTO (UPDATES)
+-- =====================================================
+
+-- 1. Cliente com telefone que precisa de atualização.
+SELECT id_cliente, nome, telefone
+FROM CLIENTE
+WHERE id_cliente = 1;
+
+-- 2. Cliente com e-mail que precisa de atualização.
+SELECT id_cliente, nome, email
+FROM CLIENTE
+WHERE id_cliente = 2;
+
+-- 3. Cliente para verificar o campo ativo.
+SELECT id_cliente, nome
+FROM CLIENTE
+WHERE id_cliente = 3;
+
+-- 4. Produto para revisão de preço.
+SELECT id_produto, nome, preco
+FROM PRODUTO
+WHERE id_produto = 3;
+
+-- 5. Produto para revisão de estoque.
+SELECT id_produto, nome, estoque
+FROM PRODUTO
+WHERE id_produto = 4;
+
+-- 6. Pedido para atualização de status.
+SELECT id_pedido, status
+FROM PEDIDO
+WHERE id_pedido = 3;
+
+-- 7. Pedido para atualização de observação.
+SELECT id_pedido, status
+FROM PEDIDO
+WHERE id_pedido = 4;
+
+-- 8. Fornecedor para atualização cadastral.
+SELECT id_fornecedor, nome, telefone
+FROM FORNECEDOR
+WHERE id_fornecedor = 5;
