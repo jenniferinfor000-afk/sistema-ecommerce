@@ -48,3 +48,111 @@ INNER JOIN PRODUTO pr
 INNER JOIN PAGAMENTO pa
     ON pe.id_pedido = pa.id_pedido
 ORDER BY pe.data_pedido DESC;
+-- =====================================================
+-- INVESTIGAÇÃO PARA EXPURGO (DELETES)
+-- =====================================================
+
+USE ecommerce_atividade;
+
+-- INVESTIGAÇÃO DO PEDIDO 5
+-- Verifica os itens relacionados ao pedido.
+
+SELECT *
+FROM ITEM_PEDIDO
+WHERE id_pedido = 5;
+
+-- Resultado encontrado:
+-- Registrar os dados retornados pelo MySQL.
+
+-- Verifica o pagamento relacionado ao pedido.
+
+SELECT *
+FROM PAGAMENTO
+WHERE id_pedido = 5;
+
+-- Resultado encontrado:
+-- Registrar os dados retornados pelo MySQL.
+
+-- Verifica o pedido que será removido.
+
+SELECT *
+FROM PEDIDO
+WHERE id_pedido = 5;
+
+-- Resultado encontrado:
+-- Registrar os dados retornados pelo MySQL.-- =====================================================
+-- INVESTIGAÇÃO PARA EXPURGO (DELETES)
+-- =====================================================
+
+USE ecommerce_atividade;
+
+-- INVESTIGAÇÃO DO PEDIDO 5
+-- Verifica os itens relacionados ao pedido.
+
+SELECT *
+FROM ITEM_PEDIDO
+WHERE id_pedido = 5;
+
+-- Resultado encontrado:
+-- Registrar os dados retornados pelo MySQL.
+
+-- Verifica o pagamento relacionado ao pedido.
+
+SELECT *
+FROM PAGAMENTO
+WHERE id_pedido = 5;
+
+-- Resultado encontrado:
+-- Registrar os dados retornados pelo MySQL.
+
+-- Verifica o pedido que será removido.
+
+SELECT *
+FROM PEDIDO
+WHERE id_pedido = 5;
+
+-- Resultado encontrado:
+-- Registrar os dados retornados pelo MySQL.
+-- =====================================================
+-- ETAPA 3.2 - RELATORIO DE OCIOSIDADE
+-- =====================================================
+
+-- Pergunta: Quais clientes nunca realizaram pedidos?
+
+SELECT
+    cl.id_cliente,
+    cl.nome,
+    pe.id_pedido,
+    ip.id_item
+FROM CLIENTE cl
+LEFT JOIN PEDIDO pe
+    ON cl.id_cliente = pe.id_cliente
+LEFT JOIN ITEM_PEDIDO ip
+    ON pe.id_pedido = ip.id_pedido
+WHERE pe.id_pedido IS NULL
+ORDER BY cl.nome ASC;
+
+-- Resultado encontrado:
+-- Registrar o resultado da consulta.
+-- =====================================================
+-- ETAPA 3.3 - RELATORIO DE INDICADORES
+-- =====================================================
+
+-- Pergunta: Qual categoria apresenta maior faturamento
+-- e quantidade de produtos vendidos?
+
+SELECT
+    ca.nome AS categoria,
+    COUNT(ip.id_item) AS quantidade_itens,
+    SUM(ip.subtotal) AS faturamento_total,
+    AVG(ip.preco_unitario) AS preco_medio
+FROM CATEGORIA ca
+INNER JOIN PRODUTO pr
+    ON ca.id_categoria = pr.id_categoria
+INNER JOIN ITEM_PEDIDO ip
+    ON pr.id_produto = ip.id_produto
+GROUP BY ca.id_categoria, ca.nome
+ORDER BY faturamento_total DESC;
+    
+-- Resultado encontrado:
+-- Registrar o resultado da consulta.
