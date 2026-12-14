@@ -97,3 +97,180 @@ INSERT INTO PAGAMENTO
 (4, 4, '2026-10-10 11:10:00', 199.90, 'boleto', 'aprovado'),
 (5, 5, '2026-10-10 16:45:00', 89.90, 'cartao', 'aprovado');
 
+-- =====================================================
+-- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL
+-- =====================================================
+
+USE ecommerce_atividade;
+
+-- 1. Atualizacao do telefone do cliente.
+
+UPDATE CLIENTE
+SET telefone = '(84) 99999-1001'
+WHERE id_cliente = 1;
+
+-- 2. Atualizacao do email do cliente.
+
+UPDATE CLIENTE
+SET email = 'lucas.atualizado@email.com'
+WHERE id_cliente = 2;
+
+-- 3. Atualizacao do cadastro do cliente.
+
+UPDATE CLIENTE
+SET ativo = TRUE
+WHERE id_cliente = 3;
+
+-- 4. Revisao do preco do produto.
+
+UPDATE PRODUTO
+SET preco = 64.90
+WHERE id_produto = 3;
+
+-- 5. Atualizacao do estoque do produto.
+
+UPDATE PRODUTO
+SET estoque = 30
+WHERE id_produto = 4;
+
+-- 6. Atualizacao do status do pedido.
+
+UPDATE PEDIDO
+SET status = 'entregue'
+WHERE id_pedido = 3;
+
+-- 7. Atualizacao da observacao do pedido.
+
+UPDATE PEDIDO
+SET observacao = 'Pedido conferido pela equipe operacional.'
+WHERE id_pedido = 4;
+
+-- 8. Atualizacao do telefone do fornecedor.
+
+UPDATE FORNECEDOR
+SET telefone = '(31) 99999-1005'
+WHERE id_fornecedor = 5;-- =====================================================
+-- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL
+-- =====================================================
+
+USE ecommerce_atividade;
+
+-- 1. Atualizacao do telefone do cliente.
+
+UPDATE CLIENTE
+SET telefone = '(84) 99999-1001'
+WHERE id_cliente = 1;
+
+-- 2. Atualizacao do email do cliente.
+
+UPDATE CLIENTE
+SET email = 'lucas.atualizado@email.com'
+WHERE id_cliente = 2;
+
+-- 3. Atualizacao do cadastro do cliente.
+
+UPDATE CLIENTE
+SET ativo = TRUE
+WHERE id_cliente = 3;
+
+-- 4. Revisao do preco do produto.
+
+UPDATE PRODUTO
+SET preco = 64.90
+WHERE id_produto = 3;
+
+-- 5. Atualizacao do estoque do produto.
+
+UPDATE PRODUTO
+SET estoque = 30
+WHERE id_produto = 4;
+
+-- 6. Atualizacao do status do pedido.
+
+UPDATE PEDIDO
+SET status = 'entregue'
+WHERE id_pedido = 3;
+
+-- 7. Atualizacao da observacao do pedido.
+
+UPDATE PEDIDO
+SET observacao = 'Pedido conferido pela equipe operacional.'
+WHERE id_pedido = 4;
+
+-- 8. Atualizacao do telefone do fornecedor.
+
+UPDATE FORNECEDOR
+SET telefone = '(31) 99999-1005'
+WHERE id_fornecedor = 5;-- =====================================================
+-- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL
+-- =====================================================
+
+USE ecommerce_atividade;
+
+-- 1. Atualizacao do telefone do cliente.
+
+UPDATE CLIENTE
+SET telefone = '(84) 99999-1001'
+WHERE id_cliente = 1;
+
+-- 2. Atualizacao do email do cliente.
+
+UPDATE CLIENTE
+SET email = 'lucas.atualizado@email.com'
+WHERE id_cliente = 2;
+
+-- 3. Atualizacao do cadastro do cliente.
+
+UPDATE CLIENTE
+SET ativo = TRUE
+WHERE id_cliente = 3;
+
+-- 4. Revisao do preco do produto.
+
+UPDATE PRODUTO
+SET preco = 64.90
+WHERE id_produto = 3;
+
+-- 5. Atualizacao do estoque do produto.
+
+UPDATE PRODUTO
+SET estoque = 30
+WHERE id_produto = 4;
+
+-- 6. Atualizacao do status do pedido.
+
+UPDATE PEDIDO
+SET status = 'entregue'
+WHERE id_pedido = 3;
+
+-- 7. Atualizacao da observacao do pedido.
+
+UPDATE PEDIDO
+SET observacao = 'Pedido conferido pela equipe operacional.'
+WHERE id_pedido = 4;
+
+-- 8. Atualizacao do telefone do fornecedor.
+
+UPDATE FORNECEDOR
+SET telefone = '(31) 99999-1005'
+WHERE id_fornecedor = 5;
+
+-- =====================================================
+-- CENARIO Y - EXPURGO DE REGISTROS INVALIDOS
+-- =====================================================
+
+-- Exclusao do pagamento do pedido 5.
+
+DELETE FROM PAGAMENTO
+WHERE id_pedido = 5;
+
+-- Exclusao do item relacionado ao pedido 5.
+
+DELETE FROM ITEM_PEDIDO
+WHERE id_pedido = 5;
+
+-- Exclusao do pedido cancelado de teste.
+
+DELETE FROM PEDIDO
+WHERE id_pedido = 5;
+
