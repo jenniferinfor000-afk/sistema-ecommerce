@@ -3,15 +3,10 @@
 -- ARQUIVO: script-ddl.sql
 -- ETAPA: Implementacao SQL - DDL
 -- SGBD: MySQL 8.0.16 ou superior
---
--- Este script amplia a estrutura inicial do projeto.
--- Execute este arquivo antes do script-dml.sql.
 -- =========================================================
 
 CREATE DATABASE IF NOT EXISTS ecommerce_atividade;
 USE ecommerce_atividade;
-
-
 
 -- 1. CLIENTE: pessoa que realiza compras na loja.
 CREATE TABLE CLIENTE (
@@ -37,7 +32,7 @@ CREATE TABLE CATEGORIA (
     CONSTRAINT uq_categoria_nome UNIQUE (nome)
 );
 
--- 3. FORNECEDOR: empresa que fornece produtos para a loja.
+-- 3. FORNECEDOR: empresa que fornece produtos.
 CREATE TABLE FORNECEDOR (
     id_fornecedor INT AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -49,7 +44,7 @@ CREATE TABLE FORNECEDOR (
     CONSTRAINT uq_fornecedor_email UNIQUE (email)
 );
 
--- 4. ENDERECO: enderecos cadastrados pelos clientes.
+-- 4. ENDERECO: enderecos dos clientes.
 CREATE TABLE ENDERECO (
     id_endereco INT AUTO_INCREMENT,
     id_cliente INT NOT NULL,
@@ -63,7 +58,7 @@ CREATE TABLE ENDERECO (
         FOREIGN KEY (id_cliente) REFERENCES CLIENTE(id_cliente)
 );
 
--- 5. PRODUTO: catalogo de itens disponiveis para venda.
+-- 5. PRODUTO: catalogo de produtos.
 CREATE TABLE PRODUTO (
     id_produto INT AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -97,7 +92,7 @@ CREATE TABLE PEDIDO (
         FOREIGN KEY (id_cliente) REFERENCES CLIENTE(id_cliente)
 );
 
--- 7. ITEM_PEDIDO: produtos e quantidades que compoem cada pedido.
+-- 7. ITEM_PEDIDO: produtos de cada pedido.
 CREATE TABLE ITEM_PEDIDO (
     id_item INT AUTO_INCREMENT,
     id_pedido INT NOT NULL,
@@ -116,7 +111,7 @@ CREATE TABLE ITEM_PEDIDO (
         FOREIGN KEY (id_produto) REFERENCES PRODUTO(id_produto)
 );
 
--- 8. PAGAMENTO: registro do pagamento de cada pedido.
+-- 8. PAGAMENTO: registro dos pagamentos.
 CREATE TABLE PAGAMENTO (
     id_pagamento INT AUTO_INCREMENT,
     id_pedido INT NOT NULL,
@@ -135,9 +130,8 @@ CREATE TABLE PAGAMENTO (
         FOREIGN KEY (id_pedido) REFERENCES PEDIDO(id_pedido)
 );
 
--- Fim do DDL: 8 tabelas criadas.
 -- =========================================================
--- ETAPA 1 - MANUTENCAO EVOLUTIVA DO BANCO DE DADOS
+-- ETAPA 1 - MANUTENCAO EVOLUTIVA
 -- =========================================================
 
 USE ecommerce_atividade;
@@ -146,7 +140,7 @@ USE ecommerce_atividade;
 -- Regra de negocio:
 -- A loja precisa identificar quais clientes possuem
 -- cadastros ativos para facilitar o controle operacional.
--- DEFAULT TRUE permite manter os clientes antigos ativos.
+-- DEFAULT TRUE preserva os clientes antigos como ativos.
 
 ALTER TABLE CLIENTE
 ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
@@ -154,21 +148,18 @@ ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE;
 -- ALTERACAO 2 - Tabela PEDIDO
 -- Regra de negocio:
 -- A equipe precisa registrar observacoes sobre os pedidos,
--- como solicitacoes especiais e informacoes de entrega.
--- DEFAULT '' evita deixar os registros antigos sem valor.
+-- incluindo solicitacoes especiais e informacoes de entrega.
+-- DEFAULT '' evita valores nulos nos registros antigos.
 
 ALTER TABLE PEDIDO
 ADD COLUMN observacao VARCHAR(255) NOT NULL DEFAULT '';
 
 -- ALTERACAO 3 - Ampliacao do telefone do CLIENTE
 -- Regra de negocio:
--- Permitir o armazenamento de numeros de telefone maiores,
+-- Permitir o armazenamento de numeros maiores,
 -- incluindo codigos de pais e novas necessidades de contato.
 
 ALTER TABLE CLIENTE
 MODIFY COLUMN telefone VARCHAR(30) NOT NULL;
 
--- FIM DA ETAPA 1 - EVOLUCAO DA ESTRUTURA-- =========================================================
-
-
--- =====================================================
+-- FIM DO DDL
