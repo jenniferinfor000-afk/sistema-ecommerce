@@ -7,6 +7,11 @@
 
 USE ecommerce_atividade;
 
+-- =========================================================
+-- POVOAMENTO INICIAL DA BASE DE DADOS
+-- Execute os INSERTs uma unica vez.
+-- =========================================================
+
 -- CENARIO 1 - Organizacao inicial do catalogo.
 
 INSERT INTO CATEGORIA
@@ -90,7 +95,14 @@ INSERT INTO PAGAMENTO
 (5, 5, '2026-10-10 16:45:00', 89.90, 'cartao', 'estornado');
 
 -- =========================================================
--- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL
+-- IMPORTANTE:
+-- Antes de executar os UPDATEs e DELETEs abaixo,
+-- execute as investigacoes do script-dql.sql.
+-- =========================================================
+
+
+-- =========================================================
+-- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL/OPERACIONAL
 -- =========================================================
 
 -- 1. Atualizacao do telefone do cliente 1.
@@ -141,6 +153,7 @@ UPDATE FORNECEDOR
 SET telefone = '(31) 99999-1005'
 WHERE id_fornecedor = 5;
 
+
 -- =========================================================
 -- CENARIO Y - EXPURGO DE REGISTROS INVALIDOS
 -- =========================================================
@@ -151,12 +164,12 @@ WHERE id_fornecedor = 5;
 -- Primeiro: excluir o pagamento relacionado ao pedido.
 
 DELETE FROM PAGAMENTO
-WHERE id_pedido = 5;
+WHERE id_pagamento = 5;
 
 -- Segundo: excluir o item relacionado ao pedido.
 
 DELETE FROM ITEM_PEDIDO
-WHERE id_pedido = 5;
+WHERE id_item = 5;
 
 -- Terceiro: excluir o pedido cancelado.
 
