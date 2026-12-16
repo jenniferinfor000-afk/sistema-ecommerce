@@ -134,8 +134,6 @@ CREATE TABLE PAGAMENTO (
 -- ETAPA 1 - MANUTENCAO EVOLUTIVA
 -- =========================================================
 
-USE ecommerce_atividade;
-
 -- ALTERACAO 1 - Tabela CLIENTE
 -- Regra de negocio:
 -- A loja precisa identificar quais clientes possuem
