@@ -1,17 +1,14 @@
 -- =========================================================
 -- PROJETO: SISTEMA DE E-COMMERCE
 -- ARQUIVO: script-dml.sql
--- ETAPA: Implementacao SQL - DML com narrativa de dados
+-- ETAPA: Manipulacao de dados
 -- SGBD: MySQL 8.0.16 ou superior
---
--- Execute este arquivo somente depois do script-ddl.sql.
 -- =========================================================
 
 USE ecommerce_atividade;
 
 -- CENARIO 1 - Organizacao inicial do catalogo.
--- Antes de iniciar as vendas, a equipe cria as categorias
--- para organizar os produtos da loja virtual.
+
 INSERT INTO CATEGORIA
 (id_categoria, nome, descricao, data_criacao, ativo) VALUES
 (1, 'Eletronicos', 'Aparelhos eletronicos para uso pessoal.', '2026-10-01', TRUE),
@@ -21,8 +18,7 @@ INSERT INTO CATEGORIA
 (5, 'Livros', 'Livros de estudo e entretenimento.', '2026-10-01', TRUE);
 
 -- CENARIO 2 - Cadastro dos fornecedores.
--- A loja estabelece parceria com empresas que fornecerao
--- os produtos vendidos no catalogo.
+
 INSERT INTO FORNECEDOR
 (id_fornecedor, nome, cnpj, telefone, email) VALUES
 (1, 'Tech Nordeste Distribuidora', '12.345.678/0001-90', '(84) 3333-1001', 'vendas@technordeste.com.br'),
@@ -32,8 +28,7 @@ INSERT INTO FORNECEDOR
 (5, 'Livraria Saber', '56.789.012/0001-34', '(31) 3333-1005', 'vendas@livrariasaber.com.br');
 
 -- CENARIO 3 - Cadastro dos primeiros clientes.
--- Na semana de inauguracao, cinco consumidores criam suas
--- contas para realizar compras na loja virtual.
+
 INSERT INTO CLIENTE
 (id_cliente, nome, cpf, email, telefone, data_cadastro) VALUES
 (1, 'Ana Beatriz Souza', '111.222.333-44', 'ana.souza@email.com', '(84) 99911-1001', '2026-10-05'),
@@ -43,8 +38,7 @@ INSERT INTO CLIENTE
 (5, 'Camila Oliveira Rocha', '555.666.777-88', 'camila.rocha@email.com', '(84) 99911-1005', '2026-10-07');
 
 -- CENARIO 4 - Registro dos enderecos de entrega.
--- Depois do cadastro, os clientes informam onde desejam
--- receber as compras realizadas no aplicativo.
+
 INSERT INTO ENDERECO
 (id_endereco, id_cliente, rua, numero, cidade, estado, cep) VALUES
 (1, 1, 'Rua das Flores', '120', 'Canguaretama', 'RN', '59190-000'),
@@ -54,8 +48,7 @@ INSERT INTO ENDERECO
 (5, 5, 'Rua da Praia', '35', 'Tibau do Sul', 'RN', '59178-000');
 
 -- CENARIO 5 - Cadastro dos produtos.
--- Com categorias e fornecedores cadastrados, a loja inclui
--- os primeiros produtos, seus precos e quantidades em estoque.
+
 INSERT INTO PRODUTO
 (id_produto, nome, descricao, preco, estoque, id_categoria, id_fornecedor) VALUES
 (1, 'Smartphone Conecta X', 'Celular com armazenamento de 128 GB.', 1499.90, 20, 1, 2),
@@ -65,19 +58,18 @@ INSERT INTO PRODUTO
 (5, 'Livro de SQL', 'Livro introdutorio sobre banco de dados.', 89.90, 25, 5, 5);
 
 -- CENARIO 6 - Realizacao dos primeiros pedidos.
--- No inicio das vendas, os clientes escolhem produtos e
--- confirmam seus pedidos na loja virtual.
+-- O pedido 5 representa uma operacao de teste cancelada.
+
 INSERT INTO PEDIDO
 (id_pedido, id_cliente, data_pedido, valor_total, status) VALUES
 (1, 1, '2026-10-08 09:15:00', 1499.90, 'pago'),
 (2, 2, '2026-10-08 10:30:00', 2899.90, 'pago'),
 (3, 3, '2026-10-09 14:20:00', 119.80, 'pago'),
 (4, 4, '2026-10-10 11:05:00', 199.90, 'pago'),
-(5, 5, '2026-10-10 16:40:00', 89.90, 'pago');
+(5, 5, '2026-10-10 16:40:00', 89.90, 'cancelado');
 
 -- CENARIO 7 - Detalhamento dos itens de cada pedido.
--- O sistema registra os produtos comprados, a quantidade
--- e o preco praticado no momento da compra.
+
 INSERT INTO ITEM_PEDIDO
 (id_item, id_pedido, id_produto, quantidade, preco_unitario, subtotal) VALUES
 (1, 1, 1, 1, 1499.90, 1499.90),
@@ -87,87 +79,88 @@ INSERT INTO ITEM_PEDIDO
 (5, 5, 5, 1, 89.90, 89.90);
 
 -- CENARIO 8 - Confirmacao dos pagamentos.
--- Depois de finalizar os pedidos, os clientes realizam os
--- pagamentos e o sistema armazena a forma e a confirmacao.
+-- O pagamento do pedido de teste foi estornado.
+
 INSERT INTO PAGAMENTO
 (id_pagamento, id_pedido, data_pagamento, valor, forma_pagamento, status) VALUES
 (1, 1, '2026-10-08 09:18:00', 1499.90, 'pix', 'aprovado'),
 (2, 2, '2026-10-08 10:35:00', 2899.90, 'cartao', 'aprovado'),
 (3, 3, '2026-10-09 14:25:00', 119.80, 'pix', 'aprovado'),
 (4, 4, '2026-10-10 11:10:00', 199.90, 'boleto', 'aprovado'),
-(5, 5, '2026-10-10 16:45:00', 89.90, 'cartao', 'aprovado');
+(5, 5, '2026-10-10 16:45:00', 89.90, 'cartao', 'estornado');
 
--- =====================================================
+-- =========================================================
 -- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL
--- =====================================================
+-- =========================================================
 
-USE ecommerce_atividade;
-
--- 1. Atualizacao do telefone do cliente.
+-- 1. Atualizacao do telefone do cliente 1.
 
 UPDATE CLIENTE
 SET telefone = '(84) 99999-1001'
 WHERE id_cliente = 1;
 
--- 2. Atualizacao do email do cliente.
+-- 2. Atualizacao do email do cliente 2.
 
 UPDATE CLIENTE
 SET email = 'lucas.atualizado@email.com'
 WHERE id_cliente = 2;
 
--- 3. Atualizacao do cadastro do cliente.
+-- 3. Correcao do telefone do cliente 3.
 
 UPDATE CLIENTE
-SET ativo = TRUE
+SET telefone = '(84) 98888-1003'
 WHERE id_cliente = 3;
 
--- 4. Revisao do preco do produto.
+-- 4. Revisao do preco do produto 3.
 
 UPDATE PRODUTO
 SET preco = 64.90
 WHERE id_produto = 3;
 
--- 5. Atualizacao do estoque do produto.
+-- 5. Atualizacao do estoque do produto 4.
 
 UPDATE PRODUTO
 SET estoque = 30
 WHERE id_produto = 4;
 
--- 6. Atualizacao do status do pedido.
+-- 6. Atualizacao do status do pedido 3.
 
 UPDATE PEDIDO
 SET status = 'entregue'
 WHERE id_pedido = 3;
 
--- 7. Atualizacao da observacao do pedido.
+-- 7. Atualizacao da observacao do pedido 4.
 
 UPDATE PEDIDO
 SET observacao = 'Pedido conferido pela equipe operacional.'
 WHERE id_pedido = 4;
 
--- 8. Atualizacao do telefone do fornecedor.
+-- 8. Atualizacao do telefone do fornecedor 5.
 
 UPDATE FORNECEDOR
 SET telefone = '(31) 99999-1005'
-WHERE id_fornecedor = 5;-- =====================================================
+WHERE id_fornecedor = 5;
 
-
--- =====================================================
+-- =========================================================
 -- CENARIO Y - EXPURGO DE REGISTROS INVALIDOS
--- =====================================================
+-- =========================================================
 
--- Exclusao do pagamento do pedido 5.
+-- O pedido 5 foi identificado como operacao de teste cancelada.
+-- A exclusao respeita a integridade referencial.
+
+-- Primeiro: excluir o pagamento relacionado ao pedido.
 
 DELETE FROM PAGAMENTO
 WHERE id_pedido = 5;
 
--- Exclusao do item relacionado ao pedido 5.
+-- Segundo: excluir o item relacionado ao pedido.
 
 DELETE FROM ITEM_PEDIDO
 WHERE id_pedido = 5;
 
--- Exclusao do pedido cancelado de teste.
+-- Terceiro: excluir o pedido cancelado.
 
 DELETE FROM PEDIDO
 WHERE id_pedido = 5;
 
+-- FIM DO DML
