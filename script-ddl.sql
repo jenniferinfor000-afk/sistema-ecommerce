@@ -11,16 +11,7 @@
 CREATE DATABASE IF NOT EXISTS ecommerce_atividade;
 USE ecommerce_atividade;
 
--- Remocao das tabelas na ordem inversa das dependencias.
--- Os scripts anteriores permanecem no repositorio como historico.
-DROP TABLE IF EXISTS ITEM_PEDIDO;
-DROP TABLE IF EXISTS PAGAMENTO;
-DROP TABLE IF EXISTS PEDIDO;
-DROP TABLE IF EXISTS PRODUTO;
-DROP TABLE IF EXISTS FORNECEDOR;
-DROP TABLE IF EXISTS ENDERECO;
-DROP TABLE IF EXISTS CATEGORIA;
-DROP TABLE IF EXISTS CLIENTE;
+
 
 -- 1. CLIENTE: pessoa que realiza compras na loja.
 CREATE TABLE CLIENTE (
