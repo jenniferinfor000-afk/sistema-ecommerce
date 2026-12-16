@@ -1,13 +1,16 @@
--- =====================================================
+-- =========================================================
 -- PROJETO: SISTEMA DE E-COMMERCE
 -- ARQUIVO: script-dql.sql
--- ETAPA: Consultas e Relatorios
+-- ETAPA: Consultas, Investigacoes e Relatorios
 -- SGBD: MySQL 8.0.16 ou superior
--- =====================================================
+-- =========================================================
 
 USE ecommerce_atividade;
 
--- CENARIO 1 - Conferencia da quantidade de registros.
+-- =========================================================
+-- CENARIO 1 - CONFERENCIA DOS REGISTROS
+-- =========================================================
+
 -- Pergunta: Quantos registros existem em cada tabela?
 
 SELECT 'CLIENTE' AS tabela, COUNT(*) AS total FROM CLIENTE
@@ -26,18 +29,176 @@ SELECT 'ITEM_PEDIDO', COUNT(*) FROM ITEM_PEDIDO
 UNION ALL
 SELECT 'PAGAMENTO', COUNT(*) FROM PAGAMENTO;
 
--- CENARIO 2 - Historico de compras.
--- Pergunta: Quais clientes compraram, quais produtos
--- foram adquiridos e como os pagamentos foram realizados?
+-- Resultado previsto antes do saneamento:
+-- CLIENTE: 5
+-- ENDERECO: 5
+-- CATEGORIA: 5
+-- FORNECEDOR: 5
+-- PRODUTO: 5
+-- PEDIDO: 5
+-- ITEM_PEDIDO: 5
+-- PAGAMENTO: 5
+
+
+-- =========================================================
+-- INVESTIGACAO PARA SANEAMENTO (UPDATES)
+-- =========================================================
+
+-- 1. Investigar o telefone do cliente 1.
+
+SELECT id_cliente, nome, telefone
+FROM CLIENTE
+WHERE id_cliente = 1;
+
+-- Resultado previsto:
+-- 1 | Ana Beatriz Souza | (84) 99911-1001
+
+
+-- 2. Investigar o email do cliente 2.
+
+SELECT id_cliente, nome, email
+FROM CLIENTE
+WHERE id_cliente = 2;
+
+-- Resultado previsto:
+-- 2 | Lucas Ferreira Lima | lucas.lima@email.com
+
+
+-- 3. Investigar o telefone do cliente 3.
+
+SELECT id_cliente, nome, telefone
+FROM CLIENTE
+WHERE id_cliente = 3;
+
+-- Resultado previsto:
+-- 3 | Mariana Costa Alves | (84) 99911-1003
+
+
+-- 4. Investigar o preco do produto 3.
+
+SELECT id_produto, nome, preco
+FROM PRODUTO
+WHERE id_produto = 3;
+
+-- Resultado previsto:
+-- 3 | Camiseta Basica | 59.90
+
+
+-- 5. Investigar o estoque do produto 4.
+
+SELECT id_produto, nome, estoque
+FROM PRODUTO
+WHERE id_produto = 4;
+
+-- Resultado previsto:
+-- 4 | Tenis Urbano | 18
+
+
+-- 6. Investigar o status do pedido 3.
+
+SELECT id_pedido, status
+FROM PEDIDO
+WHERE id_pedido = 3;
+
+-- Resultado previsto:
+-- 3 | pago
+
+
+-- 7. Investigar o pedido 4 e sua observacao.
+
+SELECT id_pedido, status, observacao
+FROM PEDIDO
+WHERE id_pedido = 4;
+
+-- Resultado previsto:
+-- 4 | pago | (vazio)
+
+
+-- 8. Investigar o telefone do fornecedor 5.
+
+SELECT id_fornecedor, nome, telefone
+FROM FORNECEDOR
+WHERE id_fornecedor = 5;
+
+-- Resultado previsto:
+-- 5 | Livraria Saber | (31) 3333-1005
+
+
+-- =========================================================
+-- INVESTIGACAO PARA EXPURGO (DELETES)
+-- =========================================================
+
+-- O objetivo e verificar as dependencias do pedido 5,
+-- identificado como operacao de teste cancelada.
+
+-- 1. Verificar o pagamento relacionado ao pedido 5.
+
+SELECT id_pagamento, id_pedido, valor, status
+FROM PAGAMENTO
+WHERE id_pedido = 5;
+
+-- Resultado previsto:
+-- 5 | 5 | 89.90 | estornado
+
+
+-- 2. Verificar os itens relacionados ao pedido 5.
+
+SELECT id_item, id_pedido, id_produto, quantidade, subtotal
+FROM ITEM_PEDIDO
+WHERE id_pedido = 5;
+
+-- Resultado previsto:
+-- 5 | 5 | 5 | 1 | 89.90
+
+
+-- 3. Verificar os dados do pedido 5.
+
+SELECT id_pedido, id_cliente, valor_total, status
+FROM PEDIDO
+WHERE id_pedido = 5;
+
+-- Resultado previsto:
+-- 5 | 5 | 89.90 | cancelado
+
+
+-- 4. Verificar se existem enderecos relacionados ao cliente 5.
+
+SELECT id_endereco, id_cliente, rua, cidade
+FROM ENDERECO
+WHERE id_cliente = 5;
+
+-- Resultado previsto:
+-- 5 | 5 | Rua da Praia | Tibau do Sul
+
+
+-- Ordem correta de exclusao:
+-- 1. PAGAMENTO
+-- 2. ITEM_PEDIDO
+-- 3. PEDIDO
+--
+-- O endereco pertence ao cliente 5 e nao sera excluido,
+-- pois o cadastro do cliente sera mantido.
+
+
+-- =========================================================
+-- ETAPA 3.1 - RELATORIO DE CRUZAMENTO COMPLETO
+-- =========================================================
+
+-- Pergunta:
+-- Quais clientes realizaram compras, quais produtos
+-- adquiriram e qual foi o valor de cada pedido?
 
 SELECT
     pe.id_pedido,
     cl.nome AS cliente,
     pr.nome AS produto,
     ip.quantidade,
+    ip.preco_unitario,
+    ip.subtotal,
     pe.valor_total,
+    pe.status AS status_pedido,
     pa.forma_pagamento,
-    pa.status AS status_pagamento
+    pe.data_pedido
 FROM PEDIDO pe
 INNER JOIN CLIENTE cl
     ON pe.id_cliente = cl.id_cliente
@@ -48,76 +209,21 @@ INNER JOIN PRODUTO pr
 INNER JOIN PAGAMENTO pa
     ON pe.id_pedido = pa.id_pedido
 ORDER BY pe.data_pedido DESC, pe.valor_total DESC;
--- =====================================================
--- INVESTIGAÇÃO PARA EXPURGO (DELETES)
--- =====================================================
 
-USE ecommerce_atividade;
+-- Resultado previsto apos o saneamento:
+-- Pedido 4 | Pedro Henrique Santos | Tenis Urbano
+-- Pedido 3 | Mariana Costa Alves | Camiseta Basica
+-- Pedido 2 | Lucas Ferreira Lima | Notebook Essencial 15
+-- Pedido 1 | Ana Beatriz Souza | Smartphone Conecta X
 
--- INVESTIGAÇÃO DO PEDIDO 5
--- Verifica os itens relacionados ao pedido.
 
-SELECT *
-FROM ITEM_PEDIDO
-WHERE id_pedido = 5;
-
--- Resultado encontrado:
--- Registrar os dados retornados pelo MySQL.
-
--- Verifica o pagamento relacionado ao pedido.
-
-SELECT *
-FROM PAGAMENTO
-WHERE id_pedido = 5;
-
--- Resultado encontrado:
--- Registrar os dados retornados pelo MySQL.
-
--- Verifica o pedido que será removido.
-
-SELECT *
-FROM PEDIDO
-WHERE id_pedido = 5;
-
--- Resultado encontrado:
--- Registrar os dados retornados pelo MySQL.-- =====================================================
--- INVESTIGAÇÃO PARA EXPURGO (DELETES)
--- =====================================================
-
-USE ecommerce_atividade;
-
--- INVESTIGAÇÃO DO PEDIDO 5
--- Verifica os itens relacionados ao pedido.
-
-SELECT *
-FROM ITEM_PEDIDO
-WHERE id_pedido = 5;
-
--- Resultado encontrado:
--- Registrar os dados retornados pelo MySQL.
-
--- Verifica o pagamento relacionado ao pedido.
-
-SELECT *
-FROM PAGAMENTO
-WHERE id_pedido = 5;
-
--- Resultado encontrado:
--- Registrar os dados retornados pelo MySQL.
-
--- Verifica o pedido que será removido.
-
-SELECT *
-FROM PEDIDO
-WHERE id_pedido = 5;
-
--- Resultado encontrado:
--- Registrar os dados retornados pelo MySQL.
--- =====================================================
+-- =========================================================
 -- ETAPA 3.2 - RELATORIO DE OCIOSIDADE
--- =====================================================
+-- =========================================================
 
--- Pergunta: Quais clientes nunca realizaram pedidos?
+-- Pergunta:
+-- Quais clientes estao cadastrados, mas nunca realizaram
+-- pedidos na loja?
 
 SELECT
     cl.id_cliente,
@@ -132,18 +238,22 @@ LEFT JOIN ITEM_PEDIDO ip
 WHERE pe.id_pedido IS NULL
 ORDER BY cl.nome ASC;
 
--- Resultado encontrado:
--- Registrar o resultado da consulta.
--- =====================================================
--- ETAPA 3.3 - RELATORIO DE INDICADORES
--- =====================================================
+-- Resultado previsto apos o saneamento:
+-- 5 | Camila Oliveira Rocha | NULL | NULL
 
--- Pergunta: Qual categoria apresenta maior faturamento
--- e quantidade de produtos vendidos?
+
+-- =========================================================
+-- ETAPA 3.3 - RELATORIO DE INDICADORES E AGRUPAMENTO
+-- =========================================================
+
+-- Pergunta:
+-- Qual categoria apresenta maior faturamento e quantidade
+-- de produtos vendidos?
 
 SELECT
     ca.nome AS categoria,
-    COUNT(ip.id_item) AS quantidade_itens,
+    COUNT(ip.id_item) AS quantidade_de_itens,
+    SUM(ip.quantidade) AS unidades_vendidas,
     SUM(ip.subtotal) AS faturamento_total,
     AVG(ip.preco_unitario) AS preco_medio
 FROM CATEGORIA ca
@@ -153,153 +263,11 @@ INNER JOIN ITEM_PEDIDO ip
     ON pr.id_produto = ip.id_produto
 GROUP BY ca.id_categoria, ca.nome
 ORDER BY faturamento_total DESC;
--- =====================================================
--- INVESTIGACAO ANTES DOS UPDATES
--- =====================================================
 
--- 1. Verificar o telefone do cliente 1.
-SELECT id_cliente, nome, telefone
-FROM CLIENTE
-WHERE id_cliente = 1;
+-- Resultado previsto apos o saneamento:
+-- Informatica | 1 item | 1 unidade | 2899.90
+-- Eletronicos | 1 item | 1 unidade | 1499.90
+-- Calcados | 1 item | 1 unidade | 199.90
+-- Roupas | 1 item | 2 unidades | 129.80
 
--- Resultado esperado:
--- Ana Beatriz Souza | (84) 99911-1001
-
-
--- 2. Verificar o email do cliente 2.
-SELECT id_cliente, nome, email
-FROM CLIENTE
-WHERE id_cliente = 2;
-
--- Resultado esperado:
--- Lucas Ferreira Lima | lucas.lima@email.com
-
-
--- 3. Verificar o cadastro do cliente 3.
-SELECT id_cliente, nome, ativo
-FROM CLIENTE
-WHERE id_cliente = 3;
-
--- Resultado esperado:
--- Mariana Costa Alves | TRUE
-
-
--- 4. Verificar o preco do produto 3.
-SELECT id_produto, nome, preco
-FROM PRODUTO
-WHERE id_produto = 3;
-
--- Resultado esperado:
--- Camiseta Basica | 59.90
-
-
--- 5. Verificar o estoque do produto 4.
-SELECT id_produto, nome, estoque
-FROM PRODUTO
-WHERE id_produto = 4;
-
--- Resultado esperado:
--- Tenis Urbano | 18
-
-
--- 6. Verificar o status do pedido 3.
-SELECT id_pedido, status
-FROM PEDIDO
-WHERE id_pedido = 3;
-
--- Resultado esperado:
--- Pedido 3 | pago
-
-
--- 7. Verificar o pedido 4 e sua observacao.
-SELECT id_pedido, status, observacao
-FROM PEDIDO
-WHERE id_pedido = 4;
-
--- Resultado esperado:
--- Pedido 4 | pago | (vazio)
-
-
--- 8. Verificar o telefone do fornecedor 5.
-SELECT id_fornecedor, nome, telefone
-FROM FORNECEDOR
-WHERE id_fornecedor = 5;
-
--- Resultado esperado:
--- Livraria Saber | (31) 3333-1005-- =====================================================
--- INVESTIGACAO ANTES DOS UPDATES
--- =====================================================
-
--- 1. Verificar o telefone do cliente 1.
-SELECT id_cliente, nome, telefone
-FROM CLIENTE
-WHERE id_cliente = 1;
-
--- Resultado esperado:
--- Ana Beatriz Souza | (84) 99911-1001
-
-
--- 2. Verificar o email do cliente 2.
-SELECT id_cliente, nome, email
-FROM CLIENTE
-WHERE id_cliente = 2;
-
--- Resultado esperado:
--- Lucas Ferreira Lima | lucas.lima@email.com
-
-
--- 3. Verificar o cadastro do cliente 3.
-SELECT id_cliente, nome, ativo
-FROM CLIENTE
-WHERE id_cliente = 3;
-
--- Resultado esperado:
--- Mariana Costa Alves | TRUE
-
-
--- 4. Verificar o preco do produto 3.
-SELECT id_produto, nome, preco
-FROM PRODUTO
-WHERE id_produto = 3;
-
--- Resultado esperado:
--- Camiseta Basica | 59.90
-
-
--- 5. Verificar o estoque do produto 4.
-SELECT id_produto, nome, estoque
-FROM PRODUTO
-WHERE id_produto = 4;
-
--- Resultado esperado:
--- Tenis Urbano | 18
-
-
--- 6. Verificar o status do pedido 3.
-SELECT id_pedido, status
-FROM PEDIDO
-WHERE id_pedido = 3;
-
--- Resultado esperado:
--- Pedido 3 | pago
-
-
--- 7. Verificar o pedido 4 e sua observacao.
-SELECT id_pedido, status, observacao
-FROM PEDIDO
-WHERE id_pedido = 4;
-
--- Resultado esperado:
--- Pedido 4 | pago | (vazio)
-
-
--- 8. Verificar o telefone do fornecedor 5.
-SELECT id_fornecedor, nome, telefone
-FROM FORNECEDOR
-WHERE id_fornecedor = 5;
-
--- Resultado esperado:
--- Livraria Saber | (31) 3333-1005
-    
--- Resultado encontrado:
--- Registrar o resultado da consulta.
+-- FIM DO DQL
