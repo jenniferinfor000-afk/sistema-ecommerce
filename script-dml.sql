@@ -5,15 +5,7 @@
 -- SGBD: MySQL 8.0.16 ou superior
 -- =========================================================
 
-USE ecommerce_atividade;
-
--- =========================================================
--- POVOAMENTO INICIAL DA BASE DE DADOS
--- Execute os INSERTs uma unica vez.
--- =========================================================
-
 -- CENARIO 1 - Organizacao inicial do catalogo.
-
 INSERT INTO CATEGORIA
 (id_categoria, nome, descricao, data_criacao, ativo) VALUES
 (1, 'Eletronicos', 'Aparelhos eletronicos para uso pessoal.', '2026-10-01', TRUE),
@@ -23,7 +15,6 @@ INSERT INTO CATEGORIA
 (5, 'Livros', 'Livros de estudo e entretenimento.', '2026-10-01', TRUE);
 
 -- CENARIO 2 - Cadastro dos fornecedores.
-
 INSERT INTO FORNECEDOR
 (id_fornecedor, nome, cnpj, telefone, email) VALUES
 (1, 'Tech Nordeste Distribuidora', '12.345.678/0001-90', '(84) 3333-1001', 'vendas@technordeste.com.br'),
@@ -33,7 +24,6 @@ INSERT INTO FORNECEDOR
 (5, 'Livraria Saber', '56.789.012/0001-34', '(31) 3333-1005', 'vendas@livrariasaber.com.br');
 
 -- CENARIO 3 - Cadastro dos primeiros clientes.
-
 INSERT INTO CLIENTE
 (id_cliente, nome, cpf, email, telefone, data_cadastro) VALUES
 (1, 'Ana Beatriz Souza', '111.222.333-44', 'ana.souza@email.com', '(84) 99911-1001', '2026-10-05'),
@@ -43,7 +33,6 @@ INSERT INTO CLIENTE
 (5, 'Camila Oliveira Rocha', '555.666.777-88', 'camila.rocha@email.com', '(84) 99911-1005', '2026-10-07');
 
 -- CENARIO 4 - Registro dos enderecos de entrega.
-
 INSERT INTO ENDERECO
 (id_endereco, id_cliente, rua, numero, cidade, estado, cep) VALUES
 (1, 1, 'Rua das Flores', '120', 'Canguaretama', 'RN', '59190-000'),
@@ -53,7 +42,6 @@ INSERT INTO ENDERECO
 (5, 5, 'Rua da Praia', '35', 'Tibau do Sul', 'RN', '59178-000');
 
 -- CENARIO 5 - Cadastro dos produtos.
-
 INSERT INTO PRODUTO
 (id_produto, nome, descricao, preco, estoque, id_categoria, id_fornecedor) VALUES
 (1, 'Smartphone Conecta X', 'Celular com armazenamento de 128 GB.', 1499.90, 20, 1, 2),
@@ -64,7 +52,6 @@ INSERT INTO PRODUTO
 
 -- CENARIO 6 - Realizacao dos primeiros pedidos.
 -- O pedido 5 representa uma operacao de teste cancelada.
-
 INSERT INTO PEDIDO
 (id_pedido, id_cliente, data_pedido, valor_total, status) VALUES
 (1, 1, '2026-10-08 09:15:00', 1499.90, 'pago'),
@@ -74,7 +61,6 @@ INSERT INTO PEDIDO
 (5, 5, '2026-10-10 16:40:00', 89.90, 'cancelado');
 
 -- CENARIO 7 - Detalhamento dos itens de cada pedido.
-
 INSERT INTO ITEM_PEDIDO
 (id_item, id_pedido, id_produto, quantidade, preco_unitario, subtotal) VALUES
 (1, 1, 1, 1, 1499.90, 1499.90),
@@ -85,7 +71,6 @@ INSERT INTO ITEM_PEDIDO
 
 -- CENARIO 8 - Confirmacao dos pagamentos.
 -- O pagamento do pedido de teste foi estornado.
-
 INSERT INTO PAGAMENTO
 (id_pagamento, id_pedido, data_pagamento, valor, forma_pagamento, status) VALUES
 (1, 1, '2026-10-08 09:18:00', 1499.90, 'pix', 'aprovado'),
@@ -95,85 +80,47 @@ INSERT INTO PAGAMENTO
 (5, 5, '2026-10-10 16:45:00', 89.90, 'cartao', 'estornado');
 
 -- =========================================================
--- IMPORTANTE:
--- Antes de executar os UPDATEs e DELETEs abaixo,
--- execute as investigacoes do script-dql.sql.
--- =========================================================
-
-
--- =========================================================
--- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL/OPERACIONAL
+-- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL
 -- =========================================================
 
 -- 1. Atualizacao do telefone do cliente 1.
-
 UPDATE CLIENTE
 SET telefone = '(84) 99999-1001'
 WHERE id_cliente = 1;
 
 -- 2. Atualizacao do email do cliente 2.
-
 UPDATE CLIENTE
 SET email = 'lucas.atualizado@email.com'
 WHERE id_cliente = 2;
 
 -- 3. Correcao do telefone do cliente 3.
-
 UPDATE CLIENTE
 SET telefone = '(84) 98888-1003'
 WHERE id_cliente = 3;
 
 -- 4. Revisao do preco do produto 3.
-
 UPDATE PRODUTO
 SET preco = 64.90
 WHERE id_produto = 3;
 
 -- 5. Atualizacao do estoque do produto 4.
-
 UPDATE PRODUTO
 SET estoque = 30
 WHERE id_produto = 4;
 
 -- 6. Atualizacao do status do pedido 3.
-
 UPDATE PEDIDO
 SET status = 'entregue'
 WHERE id_pedido = 3;
 
 -- 7. Atualizacao da observacao do pedido 4.
-
 UPDATE PEDIDO
 SET observacao = 'Pedido conferido pela equipe operacional.'
 WHERE id_pedido = 4;
 
 -- 8. Atualizacao do telefone do fornecedor 5.
-
 UPDATE FORNECEDOR
 SET telefone = '(31) 99999-1005'
 WHERE id_fornecedor = 5;
 
-
--- =========================================================
--- CENARIO Y - EXPURGO DE REGISTROS INVALIDOS
--- =========================================================
-
--- O pedido 5 foi identificado como operacao de teste cancelada.
--- A exclusao respeita a integridade referencial.
-
--- Primeiro: excluir o pagamento relacionado ao pedido.
-
-DELETE FROM PAGAMENTO
-WHERE id_pagamento = 5;
-
--- Segundo: excluir o item relacionado ao pedido.
-
-DELETE FROM ITEM_PEDIDO
-WHERE id_item = 5;
-
--- Terceiro: excluir o pedido cancelado.
-
-DELETE FROM PEDIDO
-WHERE id_pedido = 5;
-
--- FIM DO DML
+-- FIM DA ETAPA DE CADASTROS E ATUALIZACOES
