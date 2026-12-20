@@ -5,9 +5,6 @@
 -- SGBD: MySQL 8.0.16 ou superior
 -- =========================================================
 
-CREATE DATABASE IF NOT EXISTS ecommerce_atividade;
-USE ecommerce_atividade;
-
 -- 1. CLIENTE: pessoa que realiza compras na loja.
 CREATE TABLE CLIENTE (
     id_cliente INT AUTO_INCREMENT,
