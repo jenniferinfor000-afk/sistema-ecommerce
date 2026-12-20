@@ -44,3 +44,14 @@ Principais Processos do Sistema
  Objetivo
 
 O objetivo do projeto é representar, por meio de um Modelo Entidade e Relacionamento (MER), as principais informações e relações necessárias para o funcionamento de um sistema de e-commerce.
+## Diagrama Relacional
+
+```mermaid
+erDiagram
+    CLIENTE ||--o{ ENDERECO : possui
+    CLIENTE ||--o{ PEDIDO : realiza
+    CATEGORIA ||--o{ PRODUTO : classifica
+    FORNECEDOR ||--o{ PRODUTO : fornece
+    PEDIDO ||--o{ ITEM_PEDIDO : contem
+    PRODUTO ||--o{ ITEM_PEDIDO : participa
+    PEDIDO ||--o| PAGAMENTO : possui
